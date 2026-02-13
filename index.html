@@ -16,18 +16,27 @@
             const { useState } = React
             const animalsChoices = ["Cane", "Gatto", "Pappagallo", "Cavallo", "Panda"];
 
-            const [animali, setAnimali] = useState([])
+            const [animali, setAnimali] = useState(animalsChoices)
+            const [show, setShow] = useState(false)
+            const [nuovoAnimale, setNuovoAnimale] = useState('')
 
+            //non viene utilizzata attualmente
             function randomAnimals() {
                 const indiceRandom = Math.floor(Math.random() * animalsChoices.length)
                 const animaleCasuale = animalsChoices[indiceRandom]
                 setAnimali([...animali, animaleCasuale])
             }
 
+            function handleConfirm() {
+                setAnimali([...animali, nuovoAnimale])
+                setNuovoAnimale('')
+                setShow(false)
+            }
+
             return (
                 <section>
                     <div>
-                        <button onClick={randomAnimals}>
+                        <button onClick={() => setShow(true)}>
                             Aggiungi Animale
                         </button>
                     </div>
@@ -38,17 +47,53 @@
                         <div>
                             <ul>
                                 {
-                                    animali.map(a => (
-                                        <li>{a}</li>
+                                    animali.map((a, index) => (
+                                        <li key={index}>{a}</li>
                                     ))
                                 }
                             </ul>
                         </div>
+                        <Modal
+                            title='Aggiungi il tuo animale preferito'
+                            content={
+                                <input
+                                    type="text"
+                                    placeholder="Nome animale"
+                                    value={nuovoAnimale}
+                                    onChange={(e) => setNuovoAnimale(e.target.value)}
+                                />
+                            }
+                            show={show}
+                            onClose={() => setShow(false)}
+                            onConfirm={handleConfirm}
+                        />
+
                     </details>
                 </section>
             )
         }
+
+        function Modal({
+            title,
+            content,
+            show = false,
+            onClose = () => { },
+            onConfirm = () => { }
+        }) {
+            return show && ReactDOM.createPortal(
+                <div className="modal-container">
+                    <div className="modal">
+                        <h2>{title}</h2>
+                        {content}
+                        <button onClick={onClose}>Annulla</button>
+                        <button onClick={onConfirm}>Conferma</button>
+                    </div>
+                </div>,
+                document.body
+            )
+        }
     </script>
+
     <script type="text/babel">
         const { createRoot } = ReactDOM
 
