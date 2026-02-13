@@ -13,24 +13,39 @@
     <script type="text/babel">
 
         const AccordionReact = () => {
-
+            const { useState } = React
             const animalsChoices = ["Cane", "Gatto", "Pappagallo", "Cavallo", "Panda"];
 
+            const [animali, setAnimali] = useState([])
+
+            function randomAnimals() {
+                const indiceRandom = Math.floor(Math.random() * animalsChoices.length)
+                const animaleCasuale = animalsChoices[indiceRandom]
+                setAnimali([...animali, animaleCasuale])
+            }
+
             return (
-                <details>
-                    <summary>
-                        <strong>Animali</strong>
-                    </summary>
+                <section>
                     <div>
-                        <ul>
-                            {
-                                animalsChoices.map(a => (
-                                    <li>{a}</li>
-                                ))
-                            }
-                        </ul>
+                        <button onClick={randomAnimals}>
+                            Aggiungi Animale
+                        </button>
                     </div>
-                </details>
+                    <details>
+                        <summary>
+                            <strong>Animali</strong>
+                        </summary>
+                        <div>
+                            <ul>
+                                {
+                                    animali.map(a => (
+                                        <li>{a}</li>
+                                    ))
+                                }
+                            </ul>
+                        </div>
+                    </details>
+                </section>
             )
         }
     </script>
